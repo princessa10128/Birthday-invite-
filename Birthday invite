@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Birthday Invite</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Arial', sans-serif;
+      text-align: center;
+      color: white;
+      background: linear-gradient(135deg, #ff9ecf, #ff66b2);
+      overflow: hidden;
+    }
+
+    .page {
+      display: none;
+      height: 100vh;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      padding: 20px;
+    }
+
+    .active {
+      display: flex;
+    }
+
+    h1 {
+      font-size: 2.5em;
+      text-shadow: 0 0 10px white;
+    }
+
+    p {
+      font-size: 1.2em;
+      max-width: 600px;
+      margin: 5px 0;
+    }
+
+    button {
+      margin-top: 15px;
+      padding: 12px 25px;
+      font-size: 1em;
+      border: none;
+      border-radius: 25px;
+      background: white;
+      color: #ff66b2;
+      cursor: pointer;
+      box-shadow: 0 0 10px white;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #ffe6f2;
+    }
+
+    .map-btn {
+      display: block;
+      margin-top: 8px;
+      background: #fff;
+      color: #ff66b2;
+    }
+
+    #countdown {
+      font-size: 1.4em;
+      margin-top: 15px;
+    }
+
+    .sparkle {
+      position: absolute;
+      width: 5px;
+      height: 5px;
+      background: white;
+      border-radius: 50%;
+      animation: sparkle 3s infinite;
+    }
+
+    @keyframes sparkle {
+      0% { opacity: 0; transform: translateY(0); }
+      50% { opacity: 1; }
+      100% { opacity: 0; transform: translateY(-200px); }
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- Page 1 -->
+<div id="page1" class="page active">
+  <h1>✨ Congratulations ✨</h1>
+  <p>You’ve been invited!</p>
+  <p>Click below to find out more 💖</p>
+  <button onclick="nextPage(2)">Open Invite</button>
+</div>
+
+<!-- Page 2 -->
+<div id="page2" class="page">
+  <h1>💅 You're Lucky 💅</h1>
+  <p>Consider yourself lucky to know the amazing and gorgeous girlies</p>
+  <p><b>Kalisa and Angel 💖</b></p>
+  <p>Celebrate with us on <b>October 4th, 2026</b> ✨</p>
+
+  <div id="countdown"></div>
+
+  <button onclick="nextPage(3)">More Details</button>
+</div>
+
+<!-- Page 3 -->
+<div id="page3" class="page">
+  <h1>🎀 Itinerary 🎀</h1>
+
+  <p><b>10:15 AM – Church Service</b></p>
+  <p>All Peoples Church ⛪</p>
+  <a href="https://www.google.com/maps/search/?api=1&query=All+Peoples+Church" target="_blank">
+    <button class="map-btn">Open Map 📍</button>
+  </a>
+
+  <p><b>Brunch 🥂</b></p>
+  <p>Earls – Square One, Mississauga</p>
+  <a href="https://www.google.com/maps/search/?api=1&query=Earls+Square+One+Mississauga" target="_blank">
+    <button class="map-btn">Open Map 📍</button>
+  </a>
+
+  <p><b>Games & Wine Night 🍷🎲</b></p>
+  <p>Maddy’s House</p>
+  <a href="https://www.google.com/maps/search/?api=1&query=24+Clearjoy+Street+Brampton" target="_blank">
+    <button class="map-btn">Open Map 📍</button>
+  </a>
+
+  <button onclick="nextPage(4)">Dress Code</button>
+</div>
+
+<!-- Page 4 -->
+<div id="page4" class="page">
+  <h1>👗 Dress Code 👗</h1>
+  <p><b>Cozy Casual 💖</b></p>
+  <p>
+    Think cute, comfy, and effortless ✨  
+    Sweaters, lounge sets, soft glam vibes — but still THAT girl 💅
+  </p>
+</div>
+
+<script>
+  function nextPage(pageNumber) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById('page' + pageNumber).classList.add('active');
+  }
+
+  // Countdown Timer
+  const countdown = document.getElementById("countdown");
+  const eventDate = new Date("October 4, 2026 00:00:00").getTime();
+
+  setInterval(() => {
+    const now = new Date().getTime();
+    const gap = eventDate - now;
+
+    const days = Math.floor(gap / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((gap / (1000 * 60 * 60)) % 24);
+    const minutes = Math.floor((gap / (1000 * 60)) % 60);
+
+    countdown.innerHTML = `⏳ ${days} days ${hours} hours ${minutes} minutes`;
+  }, 1000);
+
+  // Sparkles
+  for (let i = 0; i < 40; i++) {
+    let sparkle = document.createElement("div");
+    sparkle.classList.add("sparkle");
+    sparkle.style.left = Math.random() * 100 + "vw";
+    sparkle.style.top = Math.random() * 100 + "vh";
+    sparkle.style.animationDelay = Math.random() * 3 + "s";
+    document.body.appendChild(sparkle);
+  }
+</script>
+
+</body>
+</html>
